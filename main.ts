@@ -1,12 +1,14 @@
-// Entry for "Adulthood, Reviewed in One Sentence": writes the one-sentence
-// store review of being an adult to entry.txt in the harness output dir.
-import { mkdirSync, writeFileSync } from "fs";
-import { join } from "path";
+// "Adulthood, Reviewed in One Sentence" — the whole entry is one line:
+// a buyer's verdict on grown-up life, written to entry.txt for the judge.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDirectory, { recursive: true });
+// The review itself: the trial was childhood, the paid tier is chores.
+const line =
+  "Loved the free trial (childhood), but the paid version is just bills, laundry, and asking what's for dinner forever.";
 
-const review =
-  "Would return if possible: the Sunday-evening dread was not in the product photos.";
-
-writeFileSync(join(outputDirectory, "entry.txt"), review + "\n", "utf8");
+// The harness points MAKEFUN_OUTPUT_DIR at its collection folder; /output
+// is the documented fallback when the variable is absent.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
